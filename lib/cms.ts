@@ -178,6 +178,8 @@ type RawCategoryRow = {
   name: string;
   slug: string;
   description: string | null;
+  show_on_navbar: boolean;
+  navbar_priority: number;
   article_count: string;
 };
 
