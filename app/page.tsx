@@ -41,6 +41,14 @@ function formatDate(date: string) {
   });
 }
 
+function formatTerkiniMetaDate(date: string) {
+  return new Date(date).toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric"
+  });
+}
+
 function formatEventDateRange(startAt?: string | null, endAt?: string | null) {
   if (!startAt) return null;
   const start = formatDate(startAt);
@@ -187,7 +195,6 @@ export default async function HomePage({ searchParams }: HomeProps) {
               <Link href="/section/terkini" className="terkini-head-title">
                 Terkini <span className="terkini-head-arrow" aria-hidden="true">→</span>
               </Link>
-              <div className="terkini-head-kicker">News</div>
             </div>
             {headline ? (
               <div className="terkini-grid">
@@ -200,6 +207,7 @@ export default async function HomePage({ searchParams }: HomeProps) {
                   )}
                   <div className="terkini-main-overlay" aria-hidden="true" />
                   <div className="terkini-main-body">
+                    <p className="terkini-main-kicker">{headline.category || "News"}</p>
                     <h2 className="terkini-main-title">{headline.title}</h2>
                   </div>
                 </Link>
@@ -207,7 +215,7 @@ export default async function HomePage({ searchParams }: HomeProps) {
                 <div className="terkini-side">
                   {secondary.slice(0, 2).map((a) => (
                     <Link key={a.id} href={`/berita/${a.slug}`} className="terkini-side-item">
-                      <div className="terkini-item-kicker">News</div>
+                      <p className="terkini-item-kicker">{a.category || "News"}</p>
                       <div className="terkini-side-row" aria-label={a.title}>
                         {a.coverImageUrl ? (
                           // eslint-disable-next-line @next/next/no-img-element
@@ -216,10 +224,12 @@ export default async function HomePage({ searchParams }: HomeProps) {
                           <div className="terkini-side-thumb placeholder" aria-hidden />
                         )}
                         <div className="terkini-side-body">
-                          <div className="terkini-side-title">{a.title}</div>
-                          <div className="terkini-side-meta">
-                            {a.author} <span aria-hidden="true">·</span> {formatDate(a.publishedAt)}
-                          </div>
+                          <h3 className="terkini-side-title">{a.title}</h3>
+                          <p className="terkini-side-meta">
+                            <em>
+                              {a.author} {formatTerkiniMetaDate(a.publishedAt)}
+                            </em>
+                          </p>
                         </div>
                       </div>
                     </Link>

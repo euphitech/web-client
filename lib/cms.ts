@@ -1462,15 +1462,16 @@ export async function getHomepageLogosConfig(): Promise<HomepageLogosConfig> {
         ? scrollSecondsRaw
         : fallbackHomepageLogos.scrollSeconds;
     const items = (raw.items as Record<string, unknown>[] | undefined) ?? [];
-    if (!Array.isArray(items) || items.length === 0) return { ...fallbackHomepageLogos, enabled };
-    const mapped: HomepageLogoItem[] = items
-      .map((it) => ({
-        label: String(it.label ?? ""),
-        imageUrl: String(it.image_url ?? ""),
-        href: it.href ? String(it.href) : undefined
-      }))
-      .filter((it) => it.label && it.imageUrl);
-    return { enabled, scrollSeconds, items: mapped.length ? mapped : fallbackHomepageLogos.items };
+    const mapped: HomepageLogoItem[] = Array.isArray(items)
+      ? items
+          .map((it) => ({
+            label: String(it.label ?? "Logo"),
+            imageUrl: String(it.image_url ?? it.imageUrl ?? ""),
+            href: it.href ? String(it.href) : undefined
+          }))
+          .filter((it) => it.imageUrl)
+      : [];
+    return { enabled, scrollSeconds, items: mapped };
   } catch {
     return fallbackHomepageLogos;
   }
