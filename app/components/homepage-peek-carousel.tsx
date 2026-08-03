@@ -16,36 +16,62 @@ type Props = {
 export default function HomepagePeekCarousel({ slides, intervalMs = 3000 }: Props) {
   const safe = useMemo(() => slides.filter((s) => s.imageUrl), [slides]);
   const [index, setIndex] = useState(0);
+  const [isHovered, setIsHovered] = useState(false);
 
   useEffect(() => {
-    if (safe.length <= 1) return;
-    const t = window.setInterval(() => setIndex((prev) => (prev + 1) % safe.length), intervalMs);
+    if (safe.length <= 1 || isHovered) return;
+    const t = window.setInterval(() => {
+      setIndex((prev) => (prev + 1) % safe.length);
+    }, intervalMs);
     return () => window.clearInterval(t);
-  }, [intervalMs, safe.length]);
+  }, [intervalMs, safe.length, isHovered]);
 
   if (!safe.length) return null;
 
-  const current = safe[index % safe.length];
-  const prev = safe[(index - 1 + safe.length) % safe.length];
-  const next = safe[(index + 1) % safe.length];
+  const getSlideClass = (i: number) => {
+    const len = safe.length;
+    const activeIdx = index % len;
+
+    if (i === activeIdx) {
+      return "peek-slide center";
+    }
+
+    const prevIdx = (activeIdx - 1 + len) % len;
+    if (i === prevIdx) {
+      return "peek-slide side left";
+    }
+
+    const nextIdx = (activeIdx + 1) % len;
+    if (i === nextIdx) {
+      return "peek-slide side right";
+    }
+
+    const diff = (i - activeIdx + len) % len;
+    if (diff > len / 2) {
+      return "peek-slide hidden-left";
+    } else {
+      return "peek-slide hidden-right";
+    }
+  };
 
   return (
-    <section className="peek-carousel" aria-label="Featured carousel">
-      <a className="peek-slide side left" href={prev.href ?? "#"} aria-label={prev.title || "Previous slide"}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={prev.imageUrl} alt="" loading="eager" />
-      </a>
-
-      <a className="peek-slide center" href={current.href ?? "#"} aria-label={current.title || "Current slide"}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={current.imageUrl} alt="" loading="eager" />
-      </a>
-
-      <a className="peek-slide side right" href={next.href ?? "#"} aria-label={next.title || "Next slide"}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={next.imageUrl} alt="" loading="eager" />
-      </a>
+    <section
+      className="peek-carousel"
+      aria-label="Featured carousel"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
+      {safe.map((slide, i) => (
+        <a
+          key={slide.imageUrl + "-" + i}
+          className={getSlideClass(i)}
+          href={slide.href ?? "#"}
+          aria-label={slide.title || "Slide"}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={slide.imageUrl} alt="" loading="eager" />
+        </a>
+      ))}
     </section>
   );
 }
-

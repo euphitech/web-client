@@ -16,54 +16,57 @@ const ogImage = getDefaultOgImage();
 const uiFont = Inter({
   subsets: ["latin"],
   variable: "--font-ui",
-  display: "swap"
+  display: "swap",
 });
 
 const displayFont = Playfair_Display({
   subsets: ["latin"],
   variable: "--font-display",
-  display: "swap"
+  display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default: "Lensa Harian",
-    template: "%s | Lensa Harian"
+    template: "%s | Lensa Harian",
   },
-  description: "Portal berita Indonesia: teknologi, bisnis, nasional, dan gaya hidup.",
+  description:
+    "Portal berita Indonesia: teknologi, bisnis, nasional, dan gaya hidup.",
   keywords: [
     "berita indonesia",
     "portal berita",
     "berita teknologi",
     "berita bisnis",
     "berita nasional",
-    "lensa harian"
+    "lensa harian",
   ],
   alternates: {
-    canonical: "/"
+    canonical: "/",
   },
   openGraph: {
     type: "website",
     url: siteUrl,
     siteName: "Lensa Harian",
     title: "Lensa Harian",
-    description: "Portal berita Indonesia: teknologi, bisnis, nasional, dan gaya hidup.",
+    description:
+      "Portal berita Indonesia: teknologi, bisnis, nasional, dan gaya hidup.",
     locale: "id_ID",
     images: [
       {
         url: ogImage,
         width: 1200,
         height: 630,
-        alt: "Lensa Harian"
-      }
-    ]
+        alt: "Lensa Harian",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Lensa Harian",
-    description: "Portal berita Indonesia: teknologi, bisnis, nasional, dan gaya hidup.",
-    images: [ogImage]
+    description:
+      "Portal berita Indonesia: teknologi, bisnis, nasional, dan gaya hidup.",
+    images: [ogImage],
   },
   robots: {
     index: true,
@@ -73,23 +76,34 @@ export const metadata: Metadata = {
       follow: true,
       "max-image-preview": "large",
       "max-video-preview": -1,
-      "max-snippet": -1
-    }
+      "max-snippet": -1,
+    },
   },
-  category: "news"
+  category: "news",
 };
 
-export default async function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   const categories = await getCategories();
   const navCategories = categories
     .filter((c) => c.showOnNavbar)
-    .sort((a, b) => (b.navbarPriority - a.navbarPriority) || a.name.localeCompare(b.name, "id"));
+    .sort(
+      (a, b) =>
+        b.navbarPriority - a.navbarPriority ||
+        a.name.localeCompare(b.name, "id"),
+    );
 
   const primaryCats = navCategories.slice(0, 2);
   const extraCats = navCategories.slice(2);
 
   return (
-    <html lang="id" className={`${uiFont.variable} ${displayFont.variable} dark`}>
+    <html
+      lang="id"
+      className={`${uiFont.variable} ${displayFont.variable} dark`}
+    >
       <body>
         <BreakingBanner />
         <header className="site-header">
@@ -107,18 +121,29 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 Articles
               </Link>
               {primaryCats.map((c) => (
-                <Link key={c.id} href={`/kategori/${c.slug}`} className="navbar-link">
+                <Link
+                  key={c.id}
+                  href={`/kategori/${c.slug}`}
+                  className="navbar-link"
+                >
                   {c.name}
                 </Link>
               ))}
               {extraCats.length > 0 ? (
                 <details className="navbar-dropdown">
-                  <summary className="navbar-link navbar-dropdown-summary" aria-label="Kategori lainnya">
+                  <summary
+                    className="navbar-link navbar-dropdown-summary"
+                    aria-label="Kategori lainnya"
+                  >
                     <span className="navbar-dropdown-arrow" aria-hidden="true">
                       ▾
                     </span>
                   </summary>
-                  <div className="navbar-dropdown-menu" role="menu" aria-label="Kategori">
+                  <div
+                    className="navbar-dropdown-menu"
+                    role="menu"
+                    aria-label="Kategori"
+                  >
                     {extraCats.map((c) => (
                       <Link
                         key={c.id}
@@ -133,7 +158,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 </details>
               ) : null}
               <Link href="/login" className="navbar-user" aria-label="Account">
-                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  aria-hidden="true"
+                  focusable="false"
+                >
                   <path
                     d="M12 12.25a4.25 4.25 0 1 1 0-8.5 4.25 4.25 0 0 1 0 8.5Zm0-2a2.25 2.25 0 1 0 0-4.5 2.25 2.25 0 0 0 0 4.5ZM4.5 20.25c.8-3.7 4-6 7.5-6s6.7 2.3 7.5 6h-2.1c-.74-2.6-2.9-4-5.4-4s-4.66 1.4-5.4 4H4.5Z"
                     fill="currentColor"
@@ -143,9 +174,18 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               <ThemeToggle />
             </nav>
 
-            <div className="navbar-mobile mobile-only" aria-label="Mobile controls">
+            <div
+              className="navbar-mobile mobile-only"
+              aria-label="Mobile controls"
+            >
               <Link href="/login" className="navbar-user" aria-label="Account">
-                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  aria-hidden="true"
+                  focusable="false"
+                >
                   <path
                     d="M12 12.25a4.25 4.25 0 1 1 0-8.5 4.25 4.25 0 0 1 0 8.5Zm0-2a2.25 2.25 0 1 0 0-4.5 2.25 2.25 0 0 0 0 4.5ZM4.5 20.25c.8-3.7 4-6 7.5-6s6.7 2.3 7.5 6h-2.1c-.74-2.6-2.9-4-5.4-4s-4.66 1.4-5.4 4H4.5Z"
                     fill="currentColor"

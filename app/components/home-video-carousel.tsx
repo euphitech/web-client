@@ -21,17 +21,20 @@ const PLACEHOLDER_THUMBS = [
   "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&w=900&q=80",
   "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=900&q=80",
   "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=80",
-  "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=80"
+  "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=80",
 ];
 
-export const PLACEHOLDER_VIDEO_SESSIONS: VideoSession[] = Array.from({ length: 5 }, (_, i) => ({
-  id: `placeholder-${i + 1}`,
-  title: i === 0 ? "Danilla Riyadi" : "Segera hadir",
-  kicker: "Interview with",
-  description: DEFAULT_FOOTER_TEXT,
-  imageUrl: PLACEHOLDER_THUMBS[i],
-  isPlaceholder: true
-}));
+export const PLACEHOLDER_VIDEO_SESSIONS: VideoSession[] = Array.from(
+  { length: 5 },
+  (_, i) => ({
+    id: `placeholder-${i + 1}`,
+    title: i === 0 ? "Danilla Riyadi" : "Segera hadir",
+    kicker: "Interview with",
+    description: DEFAULT_FOOTER_TEXT,
+    imageUrl: PLACEHOLDER_THUMBS[i],
+    isPlaceholder: true,
+  }),
+);
 
 type Props = {
   videos: VideoSession[];
@@ -41,7 +44,11 @@ type Props = {
 
 function CardStarIcon() {
   return (
-    <svg className="home-video-card-star" viewBox="0 0 24 24" aria-hidden="true">
+    <svg
+      className="home-video-card-star"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+    >
       <path
         d="M12 2.8 13.6 8.4 19.2 10 13.6 11.6 12 17.2 10.4 11.6 4.8 10 10.4 8.4 12 2.8Z"
         fill="none"
@@ -59,7 +66,6 @@ function VideoCardContent({ video }: { video: VideoSession }) {
   return (
     <>
       <div className="home-video-card-media">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           className="home-video-card-image"
           src={video.imageUrl}
@@ -67,26 +73,34 @@ function VideoCardContent({ video }: { video: VideoSession }) {
           loading="lazy"
           draggable={false}
         />
-        <div className="home-video-card-media-shade" aria-hidden="true" />
-        <CardStarIcon />
-        <div className="home-video-play" aria-hidden="true" />
-      </div>
 
-      <div className="home-video-card-bottom">
+        <div className="home-video-card-media-shade" aria-hidden="true" />
+
+        <img
+          src="/logos/ICON EUPHIVERS.png"
+          alt=""
+          className="home-video-card-star"
+          loading="lazy"
+        />
+
+        <div className="home-video-play" aria-hidden="true" />
         <div className="home-video-card-meta">
           <p className="home-video-card-kicker">{video.kicker}</p>
           <h3 className="home-video-card-title">{video.title}</h3>
         </div>
+      </div>
 
-        <div className="home-video-card-brand-panel">
-          <span className="home-video-card-brand-top">EUPHIVERS</span>
-          <span className="home-video-card-brand-stage">BACKSTAGE</span>
-          <span className="home-video-card-brand-session">SESSION</span>
+      <div className="home-video-card-footer">
+        <div className="home-video-card-footer-logo-wrapper">
+          <img
+            src="/logos/LOGO BACKSTAGE SESSION.png"
+            alt=""
+            className="home-video-card-footer-logo-text"
+            loading="lazy"
+          />
         </div>
 
-        <div className="home-video-card-footer">
-          <p className="home-video-card-desc">{footerText}</p>
-        </div>
+        <p className="home-video-card-desc">{footerText}</p>
       </div>
     </>
   );
@@ -94,7 +108,7 @@ function VideoCardContent({ video }: { video: VideoSession }) {
 
 function VideoCard({
   video,
-  wasDragged
+  wasDragged,
 }: {
   video: VideoSession;
   wasDragged: () => boolean;
@@ -104,7 +118,13 @@ function VideoCard({
     : "home-video-card";
 
   const handleClick = () => {
-    if (wasDragged() || video.isPlaceholder || !video.href || video.href === "#") return;
+    if (
+      wasDragged() ||
+      video.isPlaceholder ||
+      !video.href ||
+      video.href === "#"
+    )
+      return;
     window.location.assign(video.href);
   };
 
@@ -113,7 +133,9 @@ function VideoCard({
       className={className}
       role={video.isPlaceholder ? undefined : "link"}
       tabIndex={video.isPlaceholder ? undefined : 0}
-      aria-label={video.isPlaceholder ? undefined : `${video.kicker} ${video.title}`}
+      aria-label={
+        video.isPlaceholder ? undefined : `${video.kicker} ${video.title}`
+      }
       onClick={handleClick}
       onKeyDown={(event) => {
         if (video.isPlaceholder || !video.href || video.href === "#") return;
@@ -128,7 +150,11 @@ function VideoCard({
   );
 }
 
-export default function HomeVideoCarousel({ videos, autoSpeed = 0.65, resumeDelayMs = 1400 }: Props) {
+export default function HomeVideoCarousel({
+  videos,
+  autoSpeed = 0.65,
+  resumeDelayMs = 1400,
+}: Props) {
   const trackRef = useRef<HTMLDivElement | null>(null);
   const pauseRef = useRef(false);
   const resumeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -137,7 +163,7 @@ export default function HomeVideoCarousel({ videos, autoSpeed = 0.65, resumeDela
     dragged: false,
     pointerId: -1,
     startX: 0,
-    startScrollLeft: 0
+    startScrollLeft: 0,
   });
 
   const clearResumeTimer = () => {
@@ -200,7 +226,12 @@ export default function HomeVideoCarousel({ videos, autoSpeed = 0.65, resumeDela
 
   const onPointerMove: PointerEventHandler<HTMLDivElement> = (event) => {
     const track = trackRef.current;
-    if (!track || !dragRef.current.active || dragRef.current.pointerId !== event.pointerId) return;
+    if (
+      !track ||
+      !dragRef.current.active ||
+      dragRef.current.pointerId !== event.pointerId
+    )
+      return;
 
     const deltaX = event.clientX - dragRef.current.startX;
     if (Math.abs(deltaX) > 4) {
@@ -243,6 +274,7 @@ export default function HomeVideoCarousel({ videos, autoSpeed = 0.65, resumeDela
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
+        onDragStart={(e) => e.preventDefault()}
         onMouseEnter={pauseAuto}
         onMouseLeave={resumeAutoSoon}
         onTouchStart={pauseAuto}

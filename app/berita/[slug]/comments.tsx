@@ -18,6 +18,7 @@ export default function Comments({ slug }: Props) {
   const [name, setName] = useState("");
   const [message, setMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [isFocused, setIsFocused] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -47,7 +48,7 @@ export default function Comments({ slug }: Props) {
       const res = await fetch(`/api/comments/${slug}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: trimmedName, message: trimmedMessage })
+        body: JSON.stringify({ name: trimmedName, message: trimmedMessage }),
       });
       if (!res.ok) {
         setSubmitting(false);
@@ -57,6 +58,7 @@ export default function Comments({ slug }: Props) {
       setComments((prev) => [...prev, created]);
       setName("");
       setMessage("");
+      setIsFocused(false);
     } catch {
       // ignore
     } finally {
@@ -66,42 +68,80 @@ export default function Comments({ slug }: Props) {
 
   return (
     <section className="comments-section">
-      <h2>Komentar</h2>
-      <form className="comment-form" onSubmit={handleSubmit}>
-        <div className="comment-row">
-          <label>
-            Nama
-            <input
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              maxLength={120}
-              placeholder="Nama Anda"
-              required
-            />
-          </label>
+      <div className="comment-input-area">
+        <div className="comment-avatar-wrapper">
+          <svg
+            width="40"
+            height="40"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="comment-avatar-svg"
+          >
+            <circle cx="12" cy="12" r="10" />
+            <path d="M18 19a6 6 0 0 0-12 0" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
         </div>
-        <div className="comment-row">
-          <label>
-            Komentar
+
+        <form className="comment-form-new" onSubmit={handleSubmit}>
+          <div className="comment-box-wrapper">
             <textarea
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              rows={3}
+              onFocus={() => setIsFocused(true)}
               maxLength={1000}
-              placeholder="Tulis tanggapan atau opini Anda..."
+              placeholder={
+                comments.length === 0
+                  ? "Be the First to Comment"
+                  : "Tulis tanggapan atau opini Anda..."
+              }
+              className="comment-textarea-new"
               required
             />
-          </label>
-        </div>
-        <button type="submit" disabled={submitting}>
-          {submitting ? "Mengirim..." : "Kirim Komentar"}
-        </button>
-      </form>
+          </div>
+
+          {isFocused && (
+            <div className="comment-expanded-fields">
+              <input
+                type="text"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                maxLength={120}
+                placeholder="Nama Anda"
+                className="comment-name-input-new"
+                required
+              />
+              <div className="comment-form-actions">
+                <button
+                  type="button"
+                  className="comment-cancel-btn"
+                  onClick={() => {
+                    setIsFocused(false);
+                    setName("");
+                    setMessage("");
+                  }}
+                >
+                  Batal
+                </button>
+                <button
+                  type="submit"
+                  className="comment-submit-btn"
+                  disabled={submitting}
+                >
+                  {submitting ? "Mengirim..." : "Kirim"}
+                </button>
+              </div>
+            </div>
+          )}
+        </form>
+      </div>
 
       <div className="comment-list">
-        {comments.length === 0 ? (
-          <p className="comment-empty">Belum ada komentar. Jadilah yang pertama.</p>
-        ) : (
+        {comments &&
           comments.map((c) => (
             <div key={c.id} className="comment-item">
               <div className="comment-author">{c.authorName}</div>
@@ -111,15 +151,13 @@ export default function Comments({ slug }: Props) {
                   month: "short",
                   year: "numeric",
                   hour: "2-digit",
-                  minute: "2-digit"
+                  minute: "2-digit",
                 })}
               </div>
               <p className="comment-body">{c.body}</p>
             </div>
-          ))
-        )}
+          ))}
       </div>
     </section>
   );
 }
-

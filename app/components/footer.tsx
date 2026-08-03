@@ -8,25 +8,59 @@ export default async function Footer() {
   const aboutChunks = [config.footerText, config.aboutText]
     .map((item) => item?.trim())
     .filter(Boolean) as string[];
-  const paragraphs = aboutChunks.length > 0 ? aboutChunks : ["Euphiverse adalah media musik independen."];
+
+  const defaultParagraphs = [
+    'Euphiverse bagi kami adalah media musik yang membangun sebuah "wadah multiverse" untuk setiap genre, musisi, dan pendengarnya.',
+    "Lebih dari sekadar membahas rilisan karya, Euphiverse menggali story, makna, visual, hingga budaya yang melingkupi setiap karya yang hadir.",
+    "Dengan lebih fokus pada musik lokal (ID) dan emerging artist, Euphiverse menghadirkan insight yang mendalam namun tetap ringan.",
+    "informasi akan dikemas dalam visual graphics yang kuat dan aesthetic, serta tumbuh bersama komunitas atau brand IP creative yang aktif dan interaktif (Collaboration).",
+  ];
+
+  const paragraphs = defaultParagraphs;
 
   const findSocialUrl = (matcher: RegExp) =>
-    config.socialLinks.find((item) => matcher.test(`${item.label} ${item.url}`.toLowerCase()))?.url ?? "#";
+    config.socialLinks.find((item) =>
+      matcher.test(`${item.label} ${item.url}`.toLowerCase()),
+    )?.url ?? "#";
 
   const socialItems = [
-    { key: "instagram", href: findSocialUrl(/instagram|insta|ig/), label: "Instagram" },
+    {
+      key: "instagram",
+      href: findSocialUrl(/instagram|insta|ig/),
+      label: "Instagram",
+    },
     { key: "facebook", href: findSocialUrl(/facebook|fb/), label: "Facebook" },
     { key: "x", href: findSocialUrl(/twitter|x\.com|\bx\b/), label: "X" },
     { key: "tiktok", href: findSocialUrl(/tiktok|tik tok/), label: "TikTok" },
-    { key: "youtube", href: findSocialUrl(/youtube|youtu\.be|yt/), label: "YouTube" }
+    {
+      key: "youtube",
+      href: findSocialUrl(/youtube|youtu\.be|yt/),
+      label: "YouTube",
+    },
   ];
 
   function Icon({ kind }: { kind: string }) {
     if (kind === "instagram") {
       return (
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" strokeWidth="1.8" />
-          <circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" strokeWidth="1.8" />
+          <rect
+            x="3.5"
+            y="3.5"
+            width="17"
+            height="17"
+            rx="5"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+          />
+          <circle
+            cx="12"
+            cy="12"
+            r="4.1"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+          />
           <circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" />
         </svg>
       );
@@ -44,7 +78,10 @@ export default async function Footer() {
     if (kind === "x") {
       return (
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path d="M4 4h3.8l4.3 6.1L17.1 4H20l-6.6 7.3L20.4 20h-3.8l-4.8-6.7L5.8 20H3l7-7.8L4 4Z" fill="currentColor" />
+          <path
+            d="M4 4h3.8l4.3 6.1L17.1 4H20l-6.6 7.3L20.4 20h-3.8l-4.8-6.7L5.8 20H3l7-7.8L4 4Z"
+            fill="currentColor"
+          />
         </svg>
       );
     }
@@ -60,7 +97,12 @@ export default async function Footer() {
     }
     return (
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path d="M3.5 6.2A2.7 2.7 0 0 1 6.2 3.5h11.6a2.7 2.7 0 0 1 2.7 2.7v11.6a2.7 2.7 0 0 1-2.7 2.7H6.2a2.7 2.7 0 0 1-2.7-2.7V6.2Z" fill="none" stroke="currentColor" strokeWidth="1.8" />
+        <path
+          d="M3.5 6.2A2.7 2.7 0 0 1 6.2 3.5h11.6a2.7 2.7 0 0 1 2.7 2.7v11.6a2.7 2.7 0 0 1-2.7 2.7H6.2a2.7 2.7 0 0 1-2.7-2.7V6.2Z"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+        />
         <path d="m10 9.1 6 2.9-6 2.9V9.1Z" fill="currentColor" />
       </svg>
     );
@@ -71,18 +113,19 @@ export default async function Footer() {
       <div className="container footer-inner">
         <div className="footer-grid">
           <div className="footer-brand-col">
-            <Link href="/" className="footer-logo-wrap" aria-label={config.siteName}>
-              <div className="footer-logo" aria-label="Euphiverse mark">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  className="home-top-logo-image"
-                  src="/logos/ICON EUPHIVERS.png"
-                  alt=""
-                  aria-hidden="true"
-                  loading="eager"
-                  decoding="async"
-                />
-              </div>
+            <Link
+              href="/"
+              className="footer-logo-wrap"
+              aria-label={config.siteName}
+            >
+              <img
+                className="footer-logo-image"
+                src="/logos/ICON EUPHIVERS.png"
+                alt="Euphiverse"
+                aria-hidden="true"
+                loading="eager"
+                decoding="async"
+              />
               <span className="footer-logo-text">EUPHIVERSE.ID</span>
             </Link>
             <div className="footer-copy">
@@ -115,7 +158,13 @@ export default async function Footer() {
             <NewsletterForm />
             <div className="footer-social" aria-label="Social media links">
               {socialItems.map((item) => (
-                <a key={item.key} href={item.href} target="_blank" rel="noopener noreferrer" aria-label={item.label}>
+                <a
+                  key={item.key}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={item.label}
+                >
                   <Icon kind={item.key} />
                 </a>
               ))}
@@ -124,7 +173,10 @@ export default async function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <p>©opyright EUPHIVERSE.ID | {currentYear}</p>
+          <p>
+            <span className="copyright-icon">©</span>
+            opyright <strong>EUPHIVERSE.ID</strong> | {currentYear}
+          </p>
         </div>
       </div>
     </footer>
